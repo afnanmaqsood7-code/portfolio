@@ -28,7 +28,10 @@ import Points from '../../components/mdx/Points.astro';
 import Quote from '../../components/mdx/Quote.astro';
 import Marquee from '../../components/mdx/Marquee.astro';
 
-import spreads from '../../assets/projects/rabia/spreads.jpg';
+import sp1 from '../../assets/projects/rabia/page-09.jpg';
+import sp2 from '../../assets/projects/rabia/page-12.jpg';
+import sp3 from '../../assets/projects/rabia/page-13.jpg';
+import sp4 from '../../assets/projects/rabia/page-17.jpg';
 import p1 from '../../assets/projects/rabia/page-01.jpg';
 import p3 from '../../assets/projects/rabia/page-03.jpg';
 import p4 from '../../assets/projects/rabia/page-04.jpg';
@@ -64,7 +67,17 @@ I designed the 21 page profile, its chapter openers and the hospital's social me
 
 ## The business profile
 
-<Figure src={spreads} alt="Four inner pages of the profile laid out: departments, treatments and facilities, pediatrics and the dental department." caption="Every department follows one clear structure." />
+<FigurePair
+  natural
+  cols={2}
+  items={[
+    { src: sp1, alt: 'Departments page: red header over a black and white photo of hands.' },
+    { src: sp2, alt: 'Treatments and facilities page for obstetrics and gynaecology.' },
+    { src: sp3, alt: 'Pediatrics and general surgery page with a child on a swing.' },
+    { src: sp4, alt: 'Dental department page with a smiling patient.' },
+  ]}
+  caption="Every department follows one clear structure."
+/>
 
 <FigureRow
   items={[

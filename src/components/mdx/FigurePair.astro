@@ -6,11 +6,11 @@
 import { Image } from 'astro:assets';
 
 interface Item { src: ImageMetadata; alt: string; label?: string }
-interface Props { items: Item[]; caption?: string; natural?: boolean }
-const { items, caption, natural = false } = Astro.props;
+interface Props { items: Item[]; caption?: string; natural?: boolean; cols?: number }
+const { items, caption, natural = false, cols } = Astro.props;
 ---
 
-<figure class:list={["pair cs-wide", { "pair--natural": natural }]} style={`--n:${items.length}`} data-reveal>
+<figure class:list={["pair cs-wide", { "pair--natural": natural }]} style={`--n:${cols ?? items.length}`} data-reveal>
   <div class="pair__grid">
     {items.map((it) => (
       <div class="pair__item">

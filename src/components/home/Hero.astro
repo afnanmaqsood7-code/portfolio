@@ -135,9 +135,9 @@ const roleList = `${roles.slice(0, -1).join(', ')} and ${roles.at(-1)} designer`
       const S = stage.getBoundingClientRect(), T = top.getBoundingClientRect();
       const B = { top: S.bottom - 40 };
       const gap = 24, y0 = T.bottom - S.top + gap, y1 = B.top - S.top - gap;
-      // A wide, cinematic card (2 : 1), as wide as half the screen when space allows.
-      let w = S.width * 0.5, h = w / 2;
-      if (h > y1 - y0) { h = Math.max(0, y1 - y0); w = h * 2; }
+      // Same shape as the reel (16 : 9), so no part of any clip is cut off.
+      let w = S.width * 0.5, h = w * 9 / 16;
+      if (h > y1 - y0) { h = Math.max(0, y1 - y0); w = h * 16 / 9; }
       const x = (S.width - w) / 2, y = y0 + (y1 - y0 - h) / 2;
       return { x, y, w, h, W: S.width, H: S.height };
     };
